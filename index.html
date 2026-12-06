@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>루잉 건강기능식품 안내</title>
+<!--
+  루잉 건강기능식품 안내 페이지
+  현재 버전: v.06
+  v.00  Active Theory 스타일 기본 페이지 (글꼴 주아)
+  v.01  3D 알약 캐릭터가 공중에 둥둥 떠다님 / 히어로 글자를 크게 / 시작할 때 모션그래픽 인트로
+  v.02  인터페이스 아이콘화: 메뉴, 섹션 제목, 카드, 버튼, 안내 배너를 선 아이콘으로 바꿈
+  v.03  반응형 좌우 분할 레이아웃(넓은 화면: 왼쪽 고정 + 오른쪽 스크롤 / 좁은 화면: 위아래로 쌓임),
+        비워둔 칸을 가상(예시) 내용으로 채움, Unsplash 무료 사진 6장, 이용 순서·추천 제품·자주 묻는 질문·문의 양식 추가
+  v.04  사진을 images 폴더의 파일로 연결(인터넷 없이도 보임), 파비콘 추가, 공유 미리보기 정보 추가
+  v.05  왼쪽 아래 '움직이는 배경' 안내창을 없앰
+  v.06  소개 첫 사진을 여성 연구원 사진(실험실)으로 교체
+-->
+<!-- 글꼴: 귀여운 둥근 한글체 '주아(Jua)'. 인터넷에 연결되어 있으면 구글 폰트에서 불러오고, 연결이 없으면 아래 대체 글꼴로 보입니다. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<meta name="description" content="건강기능식품 개발자 루잉이 시중 건강기능식품 정보를 알려 드리고 제품을 추천합니다.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="루잉 건강기능식품 안내">
+<meta property="og:description" content="건강기능식품 개발자 루잉이 시중 제품 정보를 알려 드리고 제품을 추천합니다.">
+<style>
+/* ==========================================================
+   Active Theory 스타일 토큰. 색은 검정, 흰색, 회색, 보라 하나뿐입니다.
+   (알약 캐릭터와 인트로는 '장면'이라서 색을 씁니다.)
+   [수정 안내] 문구는 아래 <body>에서, 색과 글꼴은 여기 :root에서 바꿉니다.
+   ========================================================== */
+:root{
+  --void:#000000;
+  --ghost:#ffffff;
+  --ash:#4d4d4d;
+  --smoke:#808080;
+  --fog:#999999;
+  --mist:#c6c6c6;
+  --violet:#343755;
+  --glass:rgba(0,0,0,.5);
+  --wash:rgba(255,255,255,.1);
+  /* [수정] 글꼴을 바꾸려면 아래 두 줄 맨 앞의 "Jua"를 다른 글꼴 이름으로 바꾸고, 위 <link>의 family=Jua도 함께 바꾸세요. */
+  --ui:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",ui-sans-serif,system-ui,sans-serif;
+  --serif:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",ui-sans-serif,system-ui,sans-serif;
+  --D:clamp(160px,34vmin,340px); /* 포털(알약이 떠 있는 원) 지름 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--void);color-scheme:dark;font-synthesis:none}
+body{margin:0;background:var(--void);color:var(--ghost);font:400 16px/1.88 var(--serif);word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,dl,dd{margin:0}
+:focus-visible{outline:1px solid var(--ghost);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== 아래부터는 이전에 본문 중간에 있던 스타일을 한곳으로 모은 것입니다 (순서는 그대로) ===== */
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.char{position:relative;width:var(--pw);height:calc(var(--pw)*1.95);flex:none}
+.char i{position:absolute;display:block}
+.pill{position:absolute;inset:0;border-radius:500px;overflow:hidden}
+.pill .top{left:0;right:0;top:0;height:50%;background:linear-gradient(90deg,#d9791f 0%,#ffb23f 22%,#ffd36a 42%,#ffe8a8 52%,#ffc04d 74%,#e88a26 100%)}
+.pill .bot{left:0;right:0;bottom:0;height:50%;background:linear-gradient(90deg,#cdb89d 0%,#f3e4cc 22%,#fffaf0 44%,#fff 52%,#f0e0c8 76%,#c9b190 100%)}
+.pill .seam{left:0;right:0;top:calc(50% - var(--pw)*.02);height:calc(var(--pw)*.04);background:linear-gradient(90deg,rgba(120,60,0,.35),rgba(120,60,0,.12) 50%,rgba(120,60,0,.4))}
+.pill .gloss{inset:0;background:
+  radial-gradient(ellipse 24% 8% at 32% 8%,rgba(255,255,255,.95),rgba(255,255,255,0)),
+  linear-gradient(90deg,rgba(255,255,255,0) 13%,rgba(255,255,255,.5) 20%,rgba(255,255,255,0) 29%),
+  radial-gradient(ellipse 36% 6% at 64% 95%,rgba(255,255,255,.4),rgba(255,255,255,0))}
+.pill .rim{inset:0;background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(60,20,0,0) 60%,rgba(60,20,0,.34) 100%)}
+.eye{top:calc(var(--pw)*1.1);width:calc(var(--pw)*.15);height:calc(var(--pw)*.21);border-radius:500px;background:#2a1a12;animation:blink 5s ease-in-out infinite}
+.eye::after{content:"";position:absolute;left:18%;top:14%;width:36%;height:30%;border-radius:500px;background:#fff}
+.eye.l{left:calc(var(--pw)*.22)}
+.eye.r{left:calc(var(--pw)*.63)}
+.cheek{top:calc(var(--pw)*1.3);width:calc(var(--pw)*.16);height:calc(var(--pw)*.09);border-radius:500px;background:rgba(255,110,150,.55)}
+.cheek.l{left:calc(var(--pw)*.1)}
+.cheek.r{left:calc(var(--pw)*.74)}
+.mouth{left:calc(50% - var(--pw)*.085);top:calc(var(--pw)*1.3);width:calc(var(--pw)*.17);height:calc(var(--pw)*.1);border-bottom:max(2px,calc(var(--pw)*.035)) solid #2a1a12;border-radius:0 0 500px 500px}
+.arm{top:calc(var(--pw)*1.0);width:calc(var(--pw)*.3);height:calc(var(--pw)*.15);border-radius:500px;background:linear-gradient(180deg,#fff,#ecd9bd)}
+.arm.l{left:calc(var(--pw)*-.2);transform-origin:80% 50%;animation:waveL 2.6s ease-in-out infinite alternate}
+.arm.r{right:calc(var(--pw)*-.2);transform-origin:20% 50%;animation:waveR 2.2s ease-in-out infinite alternate}
+.leg{bottom:calc(var(--pw)*-.22);width:calc(var(--pw)*.16);height:calc(var(--pw)*.3);border-radius:500px;background:linear-gradient(180deg,#fff,#e9d6b8);transform-origin:50% 0}
+.leg::after{content:"";position:absolute;left:-30%;bottom:-6%;width:160%;height:36%;border-radius:500px;background:#ff9a3c}
+.leg.l{left:calc(var(--pw)*.26);animation:swingL 2.6s ease-in-out infinite alternate}
+.leg.r{left:calc(var(--pw)*.58);animation:swingR 2.6s ease-in-out infinite alternate}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes waveL{from{transform:rotate(10deg)}to{transform:rotate(-24deg)}}
+@keyframes waveR{from{transform:rotate(-8deg)}to{transform:rotate(34deg)}}
+@keyframes swingL{from{transform:rotate(8deg)}to{transform:rotate(-8deg)}}
+@keyframes swingR{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--void)}
+.aurora{position:absolute;inset:0;background:radial-gradient(ellipse 75% 75% at 0 0,rgba(40,220,130,.16),rgba(40,220,130,0) 70%);animation:breathe 14s ease-in-out infinite alternate}
+.stars{position:absolute;inset:0;opacity:.55;animation:twinkle 9s ease-in-out infinite alternate;
+  background-image:
+  radial-gradient(1px 1px at 8% 14%,#fff 50%,transparent),radial-gradient(1px 1px at 17% 63%,#fff 50%,transparent),
+  radial-gradient(1px 1px at 26% 31%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 34% 82%,#fff 50%,transparent),
+  radial-gradient(1px 1px at 43% 9%,#fff 50%,transparent),radial-gradient(1px 1px at 58% 74%,#fff 50%,transparent),
+  radial-gradient(1.4px 1.4px at 66% 21%,#fff 50%,transparent),radial-gradient(1px 1px at 74% 54%,#fff 50%,transparent),
+  radial-gradient(1px 1px at 83% 12%,#fff 50%,transparent),radial-gradient(1px 1px at 91% 68%,#fff 50%,transparent),
+  radial-gradient(1px 1px at 96% 36%,#fff 50%,transparent),radial-gradient(1px 1px at 52% 46%,#fff 50%,transparent),
+  radial-gradient(1px 1px at 61px 40px,#fff 50%,transparent),radial-gradient(1px 1px at 190px 150px,#fff 50%,transparent),
+  radial-gradient(1px 1px at 300px 80px,#fff 50%,transparent),radial-gradient(1px 1px at 120px 270px,#fff 50%,transparent);
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,340px 340px,340px 340px,340px 340px,340px 340px}
+.stage{position:absolute;inset:0}
+.portal{position:absolute;left:50%;top:34svh;width:var(--D);height:var(--D);transform:translate(-50%,-50%)}
+.rim,.ticks,.globe,.sph,.halo,.floor,.cw{position:absolute}
+.rim{inset:0;border-radius:500px;background:conic-gradient(from 0deg,#2ee6ff,#ff3ec8,#2ee6ff);animation:spin 20s linear infinite;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px))}
+.rim.glow{filter:blur(14px);opacity:.85;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 10px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 10px))}
+.ticks{inset:-9%;border-radius:500px;background:repeating-conic-gradient(rgba(255,255,255,.4) 0 .5deg,transparent .5deg 5deg);animation:spin 160s linear infinite reverse;
+  -webkit-mask:radial-gradient(farthest-side,transparent 88%,#000 88.5%,#000 98%,transparent 98.5%);mask:radial-gradient(farthest-side,transparent 88%,#000 88.5%,#000 98%,transparent 98.5%)}
+.globe{inset:9%;border:1px solid rgba(255,255,255,.16);border-radius:500px}
+.sph{inset:9%;transform-style:preserve-3d;perspective:1100px;animation:spinY 26s linear infinite}
+.sph i{position:absolute;inset:0;border:1px solid rgba(255,255,255,.14);border-radius:500px}
+.sph i:nth-child(2){transform:rotateY(60deg)}
+.sph i:nth-child(3){transform:rotateY(120deg)}
+.sph i:nth-child(4){transform:rotateX(90deg)}
+.halo{inset:10%;border-radius:500px;background:radial-gradient(circle,rgba(255,200,90,.26),rgba(255,200,90,0) 66%);animation:breathe 5s ease-in-out infinite alternate}
+.floor{left:27%;top:83%;width:46%;height:7%;border-radius:500px;background:radial-gradient(ellipse at center,rgba(255,211,106,.4),rgba(255,211,106,0) 70%);animation:floorpulse 5.2s ease-in-out infinite alternate}
+.cw{inset:0;display:grid;place-items:center}
+.portal .char{--pw:calc(var(--D)*.3)}
+.drift{perspective:900px;animation:driftX 9s ease-in-out infinite alternate}
+.bob{transform:rotate(-12deg);animation:bob 5.2s ease-in-out infinite alternate}
+.sp{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw var(--t) var(--d) ease-in-out infinite}
+.p{position:absolute;left:calc(50% + var(--x));top:calc(50% + var(--y));width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:500px;background:var(--c);opacity:0;animation:fall var(--t) var(--d) ease-in infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinY{to{transform:rotateY(360deg)}}
+@keyframes breathe{from{opacity:.7}to{opacity:1}}
+@keyframes twinkle{from{opacity:.35}to{opacity:.6}}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}8%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes driftX{from{transform:translateX(calc(var(--D)*-.07))}to{transform:translateX(calc(var(--D)*.07))}}
+@keyframes bob{from{transform:translateY(calc(var(--D)*.035)) rotateZ(-8deg) rotateY(-16deg)}to{transform:translateY(calc(var(--D)*-.045)) rotateZ(-17deg) rotateY(16deg)}}
+@keyframes floorpulse{from{transform:scale(1.05);opacity:1}to{transform:scale(.72);opacity:.55}}
+@keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:.15}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@keyframes dim{to{opacity:.22}}
+@supports (animation-timeline:scroll()){.stage{animation:dim linear both;animation-timeline:scroll(root);animation-range:0 90vh}}
+@media (prefers-reduced-motion:reduce){.p{opacity:.6;transform:translate(calc(var(--dx)*.45),calc(var(--dy)*.45))}.sp{opacity:.8}}
+.intro{position:fixed;inset:0;z-index:30;background:#000;overflow:hidden;pointer-events:none;animation:introOut .9s ease 3.6s forwards}
+#skip:target ~ .intro{display:none}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.i-ring{position:absolute;left:50%;top:36%;width:24vmin;height:24vmin;margin:-12vmin 0 0 -12vmin;border:2px solid var(--c);border-radius:500px;opacity:0;animation:ripple 2.4s ease-out var(--d) both}
+@keyframes ripple{0%{transform:scale(.1);opacity:0}12%{opacity:.9}100%{transform:scale(5);opacity:0}}
+.i-word{position:absolute;left:50%;top:66%;translate:-50% -50%;display:flex;font:400 clamp(44px,14vw,180px)/1 var(--ui);color:#fff;white-space:nowrap}
+.i-word span{display:inline-block;opacity:0;animation:pop .8s cubic-bezier(.2,1.5,.4,1) calc(.3s + var(--i)*.09s) both,wave 1s ease-in-out calc(1.4s + var(--i)*.05s) 1}
+.i-word::after{content:"";position:absolute;left:0;right:0;bottom:-.1em;height:.05em;background:linear-gradient(90deg,#2ee6ff,#ff3ec8,#ffd36a);transform-origin:left;animation:sweep .8s ease 1.1s both}
+@keyframes pop{0%{opacity:0;transform:translateY(60%) scale(.2) rotate(-20deg)}100%{opacity:1;transform:none}}
+@keyframes wave{0%,100%{transform:none}50%{transform:translateY(-10%) scale(1.08)}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.i-sub{position:absolute;left:0;right:0;top:calc(66% + clamp(34px,8.4vw,108px));text-align:center;font:400 clamp(16px,3vw,30px)/1.5 var(--ui);color:var(--mist);animation:rise 1s ease 1.5s both}
+.i-cw{position:absolute;left:50%;top:36%;translate:-50% -50%;perspective:700px;animation:drop 1.1s cubic-bezier(.2,.9,.3,1.1) 1.2s both}
+.i-cw .char{--pw:clamp(72px,20vmin,170px);animation:spinIn 1.1s ease-out 1.2s both}
+@keyframes drop{0%{transform:translateY(-70vh) rotate(-35deg) scale(.4);opacity:0}45%{opacity:1}62%{transform:translateY(3vh) rotate(-6deg) scale(1.08)}80%{transform:translateY(-1.5vh) rotate(-14deg) scale(.98)}100%{transform:rotate(-12deg);opacity:1}}
+@keyframes spinIn{0%{transform:rotateY(720deg)}100%{transform:rotateY(0)}}
+.i-burst{position:absolute;left:50%;top:36%;width:0;height:0}
+.i-burst i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);border-radius:500px;opacity:0;animation:burst .9s ease-out calc(2.2s + var(--j)) both}
+.i-burst i.st{border-radius:0;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(180deg);opacity:0}}
+.i-skip{position:absolute;right:16px;bottom:16px;z-index:3;pointer-events:auto;display:grid;place-items:center;width:34px;height:34px;padding:0;border:2px solid rgba(255,255,255,.6);border-radius:5px;color:var(--ghost);transition:background .3s ease}
+.i-skip:hover{background:var(--wash)}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+.nav{position:fixed;top:16px;right:16px;z-index:5;display:flex;align-items:center;gap:6px;opacity:.55;transition:opacity .4s ease}
+.nav:hover,.nav:focus-within{opacity:1}
+.gn{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:2px solid rgba(255,255,255,.6);border-radius:5px;background:transparent;color:var(--ghost);transition:background .3s ease}
+.gn::after{content:attr(data-l);position:absolute;top:calc(100% + 8px);right:0;padding:0 8px;border:1px solid var(--ash);border-radius:5px;background:var(--glass);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font:400 12px/1.7 var(--ui);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.gn:hover::after,.gn:focus-visible::after{opacity:1}
+.gn::before{content:"";position:absolute;inset:-4px}
+.gn:hover{background:var(--wash)}
+.dot{width:3px;height:3px;border-radius:500px;background:rgba(255,255,255,.6)}
+.hero{min-height:100svh;padding:calc(34svh + var(--D)/2 + 36px) 16px 200px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.hero>*{animation:rise 1.1s ease 3.5s both}
+.hero>:nth-child(2){animation-delay:3.75s}
+.hero>:nth-child(3){animation-delay:4s}
+#skip:target ~ main .hero>*{animation-delay:0s!important}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+.big{font:400 clamp(36px,6.4vw,88px)/1.15 var(--ui);letter-spacing:-.01em;max-width:14em;text-wrap:balance}
+.lede{max-width:24em;font-size:clamp(16px,1.7vw,20px)}
+.pill-btn{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 26px;border-radius:500px;background:var(--violet);color:var(--ghost);font:400 clamp(16px,1.6vw,19px)/1.5 var(--ui);transition:opacity .3s ease}
+.pill-btn::before{content:"";position:absolute;inset:-10px -6px}
+.pill-btn:hover{opacity:.8}
+.sec{padding:24px 16px;scroll-margin-top:24px}
+.wrap{max-width:1040px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 16px}
+.head h2{display:flex;align-items:center;gap:10px;font:400 18px/1.5 var(--ui)}
+.head h2 .ic{width:22px;height:22px}
+.head p{font:400 13px/1.5 var(--ui);color:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,296px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid var(--ash);border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.card h3{font:400 17px/1.5 var(--ui)}
+.tag{align-self:flex-start;padding:4px 12px;border:1px solid var(--smoke);border-radius:500px;font:400 12px/1.5 var(--ui);color:var(--mist)}
+.ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--smoke);border-radius:500px;color:var(--ghost)}
+.ico .ic{width:22px;height:22px}
+/* 사진이 들어간 카드 */
+.photo{padding:0;overflow:hidden;gap:0}
+.pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#101010;border-bottom:1px solid var(--ash)}
+.photo .body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 26px}
+.wide{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#101010;border:1px solid var(--ash);border-radius:12px}
+.rows{display:grid;gap:16px}
+.card.row{flex-direction:row;align-items:flex-start;gap:20px}
+.card.row .txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.7;color:var(--mist)}
+.chk .ic{width:16px;height:16px;margin-top:6px;color:var(--ghost)}
+.note{font:400 13px/1.7 var(--ui);color:var(--fog)}
+/* 이용 순서 */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.num{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--smoke);border-radius:500px;font:400 18px/1 var(--ui)}
+/* 추천 제품 */
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+/* 후기 */
+.quote p{font-size:17px;line-height:1.8}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:400 14px/1.5 var(--ui);color:var(--mist)}
+/* 가격 */
+.tier{gap:14px}
+.tier .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.price{font:400 30px/1.2 var(--ui)}
+.price small{font-size:13px;color:var(--mist);margin-left:6px}
+.pick{border-color:var(--smoke);background:rgba(52,55,85,.5)}
+/* 자주 묻는 질문 */
+.faqs{display:grid;gap:12px}
+.faq{padding:0;gap:0}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;cursor:pointer;list-style:none;font:400 16px/1.6 var(--ui);transition:background .3s ease}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{background:var(--wash)}
+.faq .chev{transition:transform .3s ease}
+.faq[open] .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 24px 20px;color:var(--mist)}
+.faq{overflow:hidden}
+/* 문의 양식 */
+.form{display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:400 13px/1.5 var(--ui);color:var(--mist)}
+.input{width:100%;padding:10px 14px;border:1px solid var(--ash);border-radius:5px;background:var(--glass);color:var(--ghost);font:400 16px/1.6 var(--ui)}
+.input:focus-visible{outline:1px solid var(--ghost);outline-offset:2px}
+.input::placeholder{color:var(--fog)}
+select.input{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+select.input option{background:#000;color:#fff}
+.sel{position:relative}
+.sel .ic{position:absolute;right:14px;top:50%;translate:0 -50%;pointer-events:none}
+textarea.input{min-height:132px;resize:vertical}
+.ghost{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:2px solid rgba(255,255,255,.6);border-radius:5px;background:transparent;color:var(--ghost);font:400 15px/1.5 var(--ui);cursor:pointer;transition:background .3s ease}
+.ghost:hover{background:var(--wash)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font:400 14px/1.6 var(--ui);color:var(--mist)}
+.meta span{display:inline-flex;align-items:center;gap:8px}
+.meta .ic{width:16px;height:16px}
+.foot{padding:48px 16px 64px;text-align:center;font:400 12px/1.8 var(--ui);color:var(--mist)}
+.foot a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ash)}
+.foot a:hover{color:var(--ghost)}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:start}
+.facts{display:flex;flex-direction:column}
+.facts div{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--ash)}
+.facts div:first-child{border-top:0;padding-top:0}
+.facts dt{display:flex;align-items:center;gap:8px;font:400 13px/1.5 var(--ui);color:var(--mist)}
+.facts dt .ic{width:16px;height:16px}
+.facts dd{font:400 17px/1.5 var(--serif)}
+.link{color:var(--mist);transition:color .3s ease}
+.link:hover{color:var(--ghost)}
+.main{position:relative;z-index:1}
+.content{position:relative}
+@media (max-width:480px){.nav{gap:4px}.dot{display:none}}
+@media (min-width:900px){
+  .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .hero{position:sticky;top:0;height:100svh;min-height:0;padding:calc(30svh + var(--D)/2 + 28px) clamp(24px,3vw,56px) 24px;justify-content:flex-start}
+  .portal{left:25%;top:30svh}
+  .stage{animation:none!important;opacity:1!important}
+  .big{font-size:clamp(32px,3.3vw,60px)}
+  .lede{max-width:26em;font-size:clamp(15px,1.25vw,18px);line-height:1.8}
+  .content{min-height:100svh;border-left:1px solid var(--ash);background:rgba(0,0,0,.4)}
+  .sec{padding:32px clamp(20px,3.2vw,56px);scroll-margin-top:0}
+  #intro{padding-top:84px}
+  .foot{padding-left:clamp(20px,3.2vw,56px);padding-right:clamp(20px,3.2vw,56px)}
+}
+@media (max-width:899px){
+  .content{background:transparent}
+  .card.row{gap:16px}
+}
+</style>
+</head>
+<body>
+<span id="skip"></span>
+
+<!-- ======================= 아이콘 (인라인 SVG, 선 아이콘) ======================= -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></symbol>
+  <symbol id="i-capsule" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l8 8a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0l-8-8a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3 12.5h18"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="m6 6 6 6-6 6M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3c.6 4.2 1.8 5.4 6 6-4.2.6-5.4 1.8-6 6-.6-4.2-1.8-5.4-6-6 4.2-.6 5.4-1.8 6-6zM18 14.5c.3 2 .9 2.6 2.9 2.9-2 .3-2.6.9-2.9 2.9-.3-2-.9-2.6-2.9-2.9 2-.3 2.6-.9 2.9-2.9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M8.5 3h7v3h-7z"/><path d="M7 6h10v13.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5z"/><path d="M7 11h10M7 16h10"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.2.9-1.2 1.8M12 17h.01"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<!-- ======================= 알약 캐릭터 (CSS만 사용, 히어로와 인트로가 같이 씀) ======================= -->
+
+
+<!-- ======================= 배경 장면 (CSS만 사용) ======================= -->
+
+<div class="scene" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="stars"></div>
+  <div class="stage">
+    <div class="portal">
+      <div class="ticks"></div>
+      <div class="rim glow"></div>
+      <div class="rim"></div>
+      <div class="halo"></div>
+      <div class="globe"></div>
+      <div class="sph"><i></i><i></i><i></i><i></i></div>
+      <div class="floor"></div>
+      <div class="cw"><div class="drift"><div class="bob">
+        <div class="char" aria-hidden="true">
+          <i class="arm l"></i><i class="arm r"></i><i class="leg l"></i><i class="leg r"></i>
+          <div class="pill">
+            <i class="top"></i><i class="bot"></i><i class="seam"></i><i class="gloss"></i><i class="rim"></i>
+            <i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="mouth"></i>
+          </div>
+        </div>
+      </div></div></div>
+      <i class="sp" style="--x:18%;--y:26%;--s:12px;--c:#ff3ec8;--t:3.7s;--d:-1.4s"></i>
+      <i class="sp" style="--x:78%;--y:22%;--s:12px;--c:#ff3ec8;--t:4.0s;--d:-1.5s"></i>
+      <i class="sp" style="--x:12%;--y:60%;--s:15px;--c:#ffffff;--t:4.0s;--d:-0.0s"></i>
+      <i class="sp" style="--x:84%;--y:58%;--s:19px;--c:#ff3ec8;--t:2.5s;--d:-2.4s"></i>
+      <i class="sp" style="--x:30%;--y:80%;--s:12px;--c:#ffffff;--t:3.8s;--d:-1.3s"></i>
+      <i class="sp" style="--x:70%;--y:78%;--s:20px;--c:#ff3ec8;--t:3.6s;--d:-0.1s"></i>
+      <i class="sp" style="--x:50%;--y:12%;--s:13px;--c:#ff3ec8;--t:3.8s;--d:-1.9s"></i>
+      <i class="p" style="--x:-41.9%;--y:21.3%;--dx:-3.2vmin;--dy:26.3vmin;--t:7.7s;--d:-0.2s;--s:2.5px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:11.5%;--y:45.6%;--dx:2.6vmin;--dy:36.2vmin;--t:7.8s;--d:-0.6s;--s:2.6px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:-32.4%;--y:34.0%;--dx:-5.7vmin;--dy:47.3vmin;--t:8.5s;--d:-0.6s;--s:3.3px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:13.1%;--y:45.2%;--dx:0.3vmin;--dy:37.9vmin;--t:5.7s;--d:-5.4s;--s:3.2px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:1.8%;--y:47.0%;--dx:2.3vmin;--dy:28.1vmin;--t:7.4s;--d:-7.2s;--s:2.2px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-11.6%;--y:45.5%;--dx:-2.2vmin;--dy:32.3vmin;--t:8.4s;--d:-0.9s;--s:3.5px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:-35.0%;--y:31.4%;--dx:-4.9vmin;--dy:48.2vmin;--t:5.5s;--d:-0.9s;--s:4.0px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:8.4%;--y:46.2%;--dx:-1.6vmin;--dy:37.5vmin;--t:7.1s;--d:-1.7s;--s:4.0px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-26.8%;--y:38.6%;--dx:-3.9vmin;--dy:37.2vmin;--t:7.2s;--d:-6.7s;--s:2.7px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:7.2%;--y:46.5%;--dx:2.9vmin;--dy:25.5vmin;--t:5.7s;--d:-4.8s;--s:3.5px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:27.8%;--y:37.9%;--dx:7.7vmin;--dy:40.8vmin;--t:5.1s;--d:-0.8s;--s:3.7px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:37.0%;--y:29.0%;--dx:12.0vmin;--dy:36.5vmin;--t:8.3s;--d:-7.5s;--s:2.9px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:15.2%;--y:44.5%;--dx:4.3vmin;--dy:47.5vmin;--t:6.4s;--d:-0.9s;--s:3.4px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-24.8%;--y:39.9%;--dx:-7.1vmin;--dy:42.6vmin;--t:5.6s;--d:-1.8s;--s:2.7px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:9.3%;--y:46.1%;--dx:4.0vmin;--dy:45.1vmin;--t:5.1s;--d:-0.7s;--s:3.0px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-16.4%;--y:44.0%;--dx:-7.3vmin;--dy:27.1vmin;--t:5.6s;--d:-1.7s;--s:4.1px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-38.9%;--y:26.4%;--dx:-11.7vmin;--dy:46.3vmin;--t:5.3s;--d:-3.9s;--s:3.7px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:-0.6%;--y:47.0%;--dx:-2.8vmin;--dy:48.2vmin;--t:6.1s;--d:-5.2s;--s:3.0px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:-36.5%;--y:29.6%;--dx:-3.1vmin;--dy:39.7vmin;--t:7.5s;--d:-1.8s;--s:2.5px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-44.3%;--y:15.6%;--dx:-11.4vmin;--dy:36.7vmin;--t:6.8s;--d:-3.7s;--s:2.3px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:20.1%;--y:42.5%;--dx:3.3vmin;--dy:40.2vmin;--t:7.5s;--d:-1.4s;--s:3.4px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:32.1%;--y:34.4%;--dx:4.8vmin;--dy:34.9vmin;--t:8.0s;--d:-5.2s;--s:3.5px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-43.8%;--y:17.0%;--dx:-7.2vmin;--dy:41.7vmin;--t:7.3s;--d:-3.4s;--s:3.2px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:41.4%;--y:22.2%;--dx:5.6vmin;--dy:25.1vmin;--t:5.6s;--d:-3.3s;--s:3.0px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-32.0%;--y:34.5%;--dx:-7.4vmin;--dy:29.9vmin;--t:8.2s;--d:-5.3s;--s:2.3px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:14.7%;--y:44.6%;--dx:2.0vmin;--dy:35.7vmin;--t:7.0s;--d:-4.4s;--s:3.7px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:-33.9%;--y:32.6%;--dx:-5.8vmin;--dy:37.0vmin;--t:5.7s;--d:-2.2s;--s:3.2px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:-40.2%;--y:24.3%;--dx:-7.6vmin;--dy:46.8vmin;--t:7.4s;--d:-0.7s;--s:2.6px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:-14.0%;--y:44.9%;--dx:-1.3vmin;--dy:49.6vmin;--t:8.5s;--d:-1.4s;--s:3.1px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:14.9%;--y:44.6%;--dx:1.7vmin;--dy:26.1vmin;--t:4.6s;--d:-2.4s;--s:4.1px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-39.7%;--y:25.2%;--dx:-10.5vmin;--dy:41.9vmin;--t:7.4s;--d:-1.2s;--s:3.0px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:4.6%;--y:46.8%;--dx:2.2vmin;--dy:41.4vmin;--t:7.0s;--d:-0.7s;--s:4.2px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:17.2%;--y:43.7%;--dx:6.6vmin;--dy:33.6vmin;--t:4.8s;--d:-2.8s;--s:3.0px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:5.9%;--y:46.6%;--dx:4.7vmin;--dy:27.8vmin;--t:8.4s;--d:-1.6s;--s:2.9px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:35.0%;--y:31.4%;--dx:10.9vmin;--dy:35.2vmin;--t:7.9s;--d:-2.4s;--s:3.0px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:28.2%;--y:37.6%;--dx:8.7vmin;--dy:39.2vmin;--t:6.4s;--d:-5.0s;--s:3.5px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:7.6%;--y:46.4%;--dx:5.2vmin;--dy:41.1vmin;--t:5.1s;--d:-2.5s;--s:3.3px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:1.0%;--y:47.0%;--dx:1.3vmin;--dy:28.0vmin;--t:5.1s;--d:-1.5s;--s:3.5px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-32.8%;--y:33.7%;--dx:-10.5vmin;--dy:26.6vmin;--t:7.8s;--d:-2.8s;--s:2.9px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-10.0%;--y:45.9%;--dx:0.0vmin;--dy:34.4vmin;--t:4.6s;--d:-1.1s;--s:2.9px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:32.3%;--y:34.2%;--dx:7.6vmin;--dy:35.0vmin;--t:5.8s;--d:-1.3s;--s:3.2px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-12.5%;--y:45.3%;--dx:-2.3vmin;--dy:24.5vmin;--t:6.0s;--d:-2.9s;--s:3.9px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:44.0%;--y:16.6%;--dx:4.9vmin;--dy:41.7vmin;--t:7.1s;--d:-4.4s;--s:3.4px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:21.6%;--y:41.8%;--dx:3.1vmin;--dy:42.1vmin;--t:6.0s;--d:-5.4s;--s:2.5px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:43.7%;--y:17.3%;--dx:10.0vmin;--dy:28.7vmin;--t:8.4s;--d:-4.2s;--s:3.0px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-1.7%;--y:47.0%;--dx:-0.6vmin;--dy:43.9vmin;--t:8.3s;--d:-7.6s;--s:2.7px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:17.1%;--y:43.8%;--dx:6.7vmin;--dy:38.9vmin;--t:8.5s;--d:-7.7s;--s:4.1px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-44.1%;--y:16.3%;--dx:-10.9vmin;--dy:29.5vmin;--t:6.6s;--d:-2.5s;--s:4.2px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:35.4%;--y:31.0%;--dx:9.9vmin;--dy:36.1vmin;--t:6.5s;--d:-1.2s;--s:2.6px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-34.4%;--y:32.0%;--dx:-5.6vmin;--dy:25.1vmin;--t:7.9s;--d:-1.6s;--s:3.8px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:7.0%;--y:46.5%;--dx:-0.9vmin;--dy:29.7vmin;--t:5.1s;--d:-0.7s;--s:2.3px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-37.4%;--y:28.4%;--dx:-4.6vmin;--dy:35.9vmin;--t:6.4s;--d:-5.6s;--s:3.3px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-19.8%;--y:42.6%;--dx:0.3vmin;--dy:27.4vmin;--t:5.8s;--d:-2.1s;--s:3.3px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-24.5%;--y:40.1%;--dx:-4.5vmin;--dy:26.7vmin;--t:7.1s;--d:-5.2s;--s:3.1px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-39.3%;--y:25.7%;--dx:-10.7vmin;--dy:46.1vmin;--t:7.5s;--d:-1.9s;--s:2.5px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-41.8%;--y:21.6%;--dx:-4.8vmin;--dy:40.8vmin;--t:6.6s;--d:-0.9s;--s:3.7px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:43.4%;--y:18.1%;--dx:16.3vmin;--dy:37.6vmin;--t:4.5s;--d:-3.8s;--s:2.8px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-34.3%;--y:32.2%;--dx:-2.6vmin;--dy:39.6vmin;--t:6.5s;--d:-6.5s;--s:2.7px;--c:rgb(93,255,154)"></i>
+      <i class="p" style="--x:1.4%;--y:47.0%;--dx:0.6vmin;--dy:35.2vmin;--t:4.6s;--d:-4.4s;--s:2.5px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:6.6%;--y:46.5%;--dx:3.0vmin;--dy:39.2vmin;--t:6.3s;--d:-1.5s;--s:3.9px;--c:rgb(110,231,255)"></i>
+      <i class="p" style="--x:-35.7%;--y:30.5%;--dx:-7.9vmin;--dy:43.5vmin;--t:5.9s;--d:-0.9s;--s:2.2px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-21.8%;--y:41.6%;--dx:-1.1vmin;--dy:35.9vmin;--t:5.3s;--d:-0.1s;--s:2.5px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:-6.0%;--y:46.6%;--dx:-0.0vmin;--dy:40.3vmin;--t:5.0s;--d:-0.6s;--s:3.6px;--c:rgb(255,211,106)"></i>
+      <i class="p" style="--x:44.0%;--y:16.5%;--dx:11.0vmin;--dy:38.8vmin;--t:5.5s;--d:-2.4s;--s:3.8px;--c:rgb(110,231,255)"></i>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= 시작 인트로 (모션그래픽, 약 4초 뒤 자동으로 사라짐) ======================= -->
+
+<div class="intro">
+  <div aria-hidden="true">
+    <div class="i-ring" style="--c:#2ee6ff;--d:.1s"></div>
+    <div class="i-ring" style="--c:#ff3ec8;--d:.5s"></div>
+    <div class="i-ring" style="--c:#ffd36a;--d:.9s"></div>
+    <div class="i-ring" style="--c:#fff;--d:2.2s"></div>
+    <div class="i-word"><span style="--i:0">건</span><span style="--i:1">강</span><span style="--i:2">기</span><span style="--i:3">능</span><span style="--i:4">식</span><span style="--i:5">품</span></div>
+    <div class="i-sub">루잉이 알려 드려요</div>
+    <div class="i-cw">
+        <div class="char" aria-hidden="true">
+          <i class="arm l"></i><i class="arm r"></i><i class="leg l"></i><i class="leg r"></i>
+          <div class="pill">
+            <i class="top"></i><i class="bot"></i><i class="seam"></i><i class="gloss"></i><i class="rim"></i>
+            <i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="mouth"></i>
+          </div>
+        </div>
+    </div>
+    <div class="i-burst">
+      <i class="st" style="--dx:-16.1vmin;--dy:-38.3vmin;--s:11px;--c:#2ee6ff;--j:0.10s"></i>
+      <i style="--dx:-20.5vmin;--dy:-39.2vmin;--s:12px;--c:#5dff9a;--j:0.06s"></i>
+      <i style="--dx:38.0vmin;--dy:-24.7vmin;--s:13px;--c:#ffffff;--j:0.00s"></i>
+      <i class="st" style="--dx:-31.2vmin;--dy:-30.4vmin;--s:10px;--c:#ff3ec8;--j:0.09s"></i>
+      <i style="--dx:-25.7vmin;--dy:-4.0vmin;--s:11px;--c:#ff3ec8;--j:0.08s"></i>
+      <i style="--dx:-38.4vmin;--dy:25.7vmin;--s:8px;--c:#2ee6ff;--j:0.07s"></i>
+      <i class="st" style="--dx:-50.6vmin;--dy:3.4vmin;--s:9px;--c:#ffffff;--j:0.04s"></i>
+      <i style="--dx:-23.3vmin;--dy:15.3vmin;--s:14px;--c:#ffffff;--j:0.01s"></i>
+      <i style="--dx:-1.4vmin;--dy:-40.8vmin;--s:13px;--c:#ffd36a;--j:0.08s"></i>
+      <i class="st" style="--dx:-40.3vmin;--dy:5.4vmin;--s:11px;--c:#ffffff;--j:0.01s"></i>
+      <i style="--dx:-30.1vmin;--dy:-24.4vmin;--s:12px;--c:#ffd36a;--j:0.05s"></i>
+      <i style="--dx:6.5vmin;--dy:16.1vmin;--s:9px;--c:#2ee6ff;--j:0.00s"></i>
+      <i class="st" style="--dx:7.6vmin;--dy:-41.1vmin;--s:18px;--c:#ffffff;--j:0.09s"></i>
+      <i style="--dx:-33.5vmin;--dy:-4.8vmin;--s:10px;--c:#5dff9a;--j:0.11s"></i>
+      <i style="--dx:14.1vmin;--dy:24.6vmin;--s:9px;--c:#2ee6ff;--j:0.11s"></i>
+      <i class="st" style="--dx:14.5vmin;--dy:-16.8vmin;--s:14px;--c:#ffd36a;--j:0.11s"></i>
+      <i style="--dx:1.4vmin;--dy:45.9vmin;--s:11px;--c:#ff3ec8;--j:0.10s"></i>
+      <i style="--dx:9.6vmin;--dy:-36.9vmin;--s:7px;--c:#5dff9a;--j:0.03s"></i>
+      <i class="st" style="--dx:-5.3vmin;--dy:39.6vmin;--s:14px;--c:#ffffff;--j:0.09s"></i>
+      <i style="--dx:37.1vmin;--dy:-30.8vmin;--s:16px;--c:#ffffff;--j:0.06s"></i>
+      <i style="--dx:-11.8vmin;--dy:-30.0vmin;--s:18px;--c:#ff3ec8;--j:0.05s"></i>
+      <i class="st" style="--dx:44.0vmin;--dy:-17.0vmin;--s:13px;--c:#ffd36a;--j:0.02s"></i>
+      <i style="--dx:23.5vmin;--dy:0.5vmin;--s:12px;--c:#ff3ec8;--j:0.01s"></i>
+      <i style="--dx:-15.8vmin;--dy:-14.6vmin;--s:13px;--c:#2ee6ff;--j:0.08s"></i>
+      <i class="st" style="--dx:21.5vmin;--dy:-17.8vmin;--s:15px;--c:#5dff9a;--j:0.01s"></i>
+      <i style="--dx:-27.0vmin;--dy:30.1vmin;--s:16px;--c:#2ee6ff;--j:0.06s"></i>
+      <i style="--dx:44.3vmin;--dy:-23.3vmin;--s:10px;--c:#2ee6ff;--j:0.02s"></i>
+      <i class="st" style="--dx:-31.0vmin;--dy:36.5vmin;--s:11px;--c:#ffffff;--j:0.10s"></i>
+      <i style="--dx:-8.9vmin;--dy:38.9vmin;--s:7px;--c:#2ee6ff;--j:0.01s"></i>
+      <i style="--dx:11.2vmin;--dy:-35.7vmin;--s:13px;--c:#ffd36a;--j:0.10s"></i>
+      <i class="st" style="--dx:19.2vmin;--dy:29.4vmin;--s:13px;--c:#ffffff;--j:0.10s"></i>
+      <i style="--dx:-19.0vmin;--dy:-14.6vmin;--s:15px;--c:#ffd36a;--j:0.02s"></i>
+      <i style="--dx:-4.0vmin;--dy:-28.2vmin;--s:11px;--c:#ff3ec8;--j:0.05s"></i>
+      <i class="st" style="--dx:8.7vmin;--dy:-23.9vmin;--s:17px;--c:#ffd36a;--j:0.03s"></i>
+    </div>
+  </div>
+  <a class="i-skip" href="#skip" aria-label="인트로 건너뛰기" title="건너뛰기"><svg class="ic" aria-hidden="true"><use href="#i-skip"/></svg></a>
+</div>
+
+<!-- ======================= 메뉴 ======================= -->
+
+<nav class="nav" aria-label="주요 메뉴">
+  <a class="gn" href="#intro" data-l="소개" aria-label="소개"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></a><span class="dot" aria-hidden="true"></span>
+  <a class="gn" href="#services" data-l="서비스" aria-label="서비스"><svg class="ic" aria-hidden="true"><use href="#i-capsule"/></svg></a><span class="dot" aria-hidden="true"></span>
+  <a class="gn" href="#products" data-l="추천 제품" aria-label="추천 제품"><svg class="ic" aria-hidden="true"><use href="#i-bottle"/></svg></a><span class="dot" aria-hidden="true"></span>
+  <a class="gn" href="#reviews" data-l="후기" aria-label="후기"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a><span class="dot" aria-hidden="true"></span>
+  <a class="gn" href="#pricing" data-l="가격" aria-label="가격"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></a><span class="dot" aria-hidden="true"></span>
+  <a class="gn" href="#faq" data-l="자주 묻는 질문" aria-label="자주 묻는 질문"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></a><span class="dot" aria-hidden="true"></span>
+  <a class="gn" href="#contact" data-l="문의하기" aria-label="문의하기"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
+</nav>
+
+<main class="main">
+
+<!-- ======================= 첫 화면 (글자를 크게) ======================= -->
+
+<section class="hero" aria-labelledby="hero-h">
+  <h1 class="big" id="hero-h">건강기능식품, 루잉이 알려 드려요</h1>
+  <p class="lede">건강기능식품 개발자 루잉이 시중에 나와 있는 제품 정보를 알려 드리고, 건강에 관심 많은 분께 맞는 제품을 추천해 드려요.</p>
+  <a class="pill-btn" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>제품 추천 문의하기</a>
+</section>
+
+<div class="content">
+
+<!-- ======================= 공통 패널 ======================= -->
+
+
+<!-- ======================= 새 구성 요소 스타일 (v.03) ======================= -->
+
+
+<!-- 1. 소개 -->
+
+<section class="sec" id="intro" aria-labelledby="intro-h">
+  <div class="wrap">
+    <div class="head"><h2 id="intro-h"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>소개</h2><p>건강기능식품 개발자 루잉</p></div>
+    <!-- [수정] 사진: img의 src 주소를 내 사진 파일 이름(예: me.jpg)으로 바꾸면 됩니다. alt는 사진 설명이에요. -->
+    <img class="wide" src="images/researcher.jpg" width="1200" height="675" alt="실험실 작업대 앞에서 연구하는 여성 연구원의 뒷모습" loading="lazy" decoding="async">
+    <div class="about" style="margin-top:16px">
+      <div class="card">
+        <!-- [수정] 소개 문장 (가상 내용) -->
+        <p>안녕하세요, 건강기능식품을 연구하고 개발하는 루잉이에요.</p>
+        <p>제품을 만드는 쪽에서 일하다 보니, 라벨과 광고 문구 사이에서 헷갈려 하는 분들을 자주 만났어요. 그래서 시중에 나와 있는 제품을 쉬운 말로 풀어 드리고, 나에게 맞는 제품을 고르는 기준을 함께 찾아 드리려고 이 페이지를 열었어요.</p>
+      </div>
+      <div class="card">
+        <dl class="facts">
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>이름</dt><dd>루잉</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg>하는 일</dt><dd>건강기능식품 개발자</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>자주 보는 분야</dt><dd>기초 영양제, 장 건강, 식이섬유</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>연락</dt><dd><a class="link" href="mailto:hello@example.com">hello@example.com</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 서비스 -->
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="head"><h2 id="svc-h"><svg class="ic" aria-hidden="true"><use href="#i-capsule"/></svg>서비스</h2><p>제공하는 서비스는 세 가지예요</p></div>
+    <!-- [수정] 서비스 칸: article 하나가 서비스 하나예요. 문구를 바꾸거나, article 블록을 복사해서 추가하세요. -->
+    <div class="rows">
+      <article class="card row">
+        <div class="ico" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></div>
+        <div class="txt"><h3>제품 정보 제공</h3>
+        <p>시중에 나와 있는 건강기능식품의 성분, 섭취 방법, 주의사항을 한눈에 보기 쉽게 정리해 드려요.</p></div>
+      </article>
+      <article class="card row">
+        <div class="ico" aria-hidden="true"><svg class="ic"><use href="#i-star"/></svg></div>
+        <div class="txt"><h3>제품 추천</h3>
+        <p>식사 습관과 관심 분야를 듣고, 비교해 볼 만한 제품 후보를 골라 고르는 기준과 함께 알려 드려요.</p></div>
+      </article>
+      <article class="card row">
+        <div class="ico" aria-hidden="true"><svg class="ic"><use href="#i-list"/></svg></div>
+        <div class="txt"><h3>라벨 읽기 가이드</h3>
+        <p>성분표, 기능성 문구, 1일 섭취량을 읽는 법을 실제 제품 라벨로 함께 연습해요. 지금 먹는 제품끼리 성분이 겹치는지도 살펴봐요.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 이용 순서 -->
+<section class="sec" id="flow" aria-labelledby="flow-h">
+  <div class="wrap">
+    <div class="head"><h2 id="flow-h"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>이용 순서</h2><p>세 단계로 끝나요</p></div>
+    <!-- [수정] 사진 교체: src 주소를 바꾸세요. -->
+    <img class="wide" src="images/consult.jpg" width="1200" height="675" alt="책상에서 마주 앉아 상담하는 모습" loading="lazy" decoding="async" style="margin-bottom:16px">
+    <ol class="steps">
+      <li class="card row"><span class="num" aria-hidden="true">1</span><div class="txt"><h3>이메일로 문의해요</h3><p>궁금한 제품 이름이나 요즘 신경 쓰는 부분을 편하게 적어 보내 주세요.</p></div></li>
+      <li class="card row"><span class="num" aria-hidden="true">2</span><div class="txt"><h3>살펴보고 정리해요</h3><p>보내 주신 내용을 바탕으로 제품 정보와 비교 기준을 정리해요. 평일 기준 2~3일 걸려요.</p></div></li>
+      <li class="card row"><span class="num" aria-hidden="true">3</span><div class="txt"><h3>정리본을 받아요</h3><p>이메일로 정리본을 보내 드려요. 더 궁금한 점은 답장으로 물어봐 주세요.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. 추천 제품 -->
+<section class="sec" id="products" aria-labelledby="prod-h">
+  <div class="wrap">
+    <div class="head"><h2 id="prod-h"><svg class="ic" aria-hidden="true"><use href="#i-bottle"/></svg>추천 제품</h2><p>제품 종류별로 고를 때 볼 점을 알려 드려요</p></div>
+    <!-- [수정] 제품 칸: article 하나가 제품 하나예요. 사진 src, 이름, 설명, 확인할 점 두 줄을 바꾸세요. (제품 이름과 설명은 가상 예시입니다) -->
+    <div class="products">
+      <article class="card photo">
+        <img class="pic" src="images/vitamin-d.jpg" width="1200" height="900" alt="유리그릇에 담긴 노란 캡슐" loading="lazy" decoding="async">
+        <div class="body"><span class="tag">비타민</span><h3>비타민D 캡슐</h3>
+          <p>실내에서 보내는 시간이 긴 분들이 많이 찾아봐요.</p>
+          <ul class="chk"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>1일 섭취량에 든 함량이 얼마인지</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>섭취 시 주의사항 문구</li></ul></div>
+      </article>
+      <article class="card photo">
+        <img class="pic" src="images/probiotics.jpg" width="1200" height="900" alt="노란 탁자 위에 쏟아진 흰 캡슐" loading="lazy" decoding="async">
+        <div class="body"><span class="tag">장 건강</span><h3>프로바이오틱스</h3>
+          <p>장 건강에 관심 있는 분들이 비교해 보는 제품이에요.</p>
+          <ul class="chk"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>균주 이름과 보장 균수 표기</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>보관 방법과 유통기한</li></ul></div>
+      </article>
+      <article class="card photo">
+        <img class="pic" src="images/multivitamin.jpg" width="1200" height="900" alt="여러 가지 알약과 정제가 쌓인 모습" loading="lazy" decoding="async">
+        <div class="body"><span class="tag">기초 영양</span><h3>종합비타민·미네랄</h3>
+          <p>식사가 불규칙해서 기초 영양을 챙기고 싶은 분들이 찾아봐요.</p>
+          <ul class="chk"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>영양성분 기준치 대비 비율</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>먹고 있는 다른 제품과 겹치는지</li></ul></div>
+      </article>
+      <article class="card photo">
+        <img class="pic" src="images/fiber.jpg" width="1200" height="900" alt="과일과 시리얼이 담긴 그릇들" loading="lazy" decoding="async">
+        <div class="body"><span class="tag">식사 보충</span><h3>식이섬유</h3>
+          <p>채소와 곡물 섭취가 적은 분들이 식사에 더해 보는 제품이에요.</p>
+          <ul class="chk"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>1회 섭취량당 식이섬유 함량</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>첨가당이 들어 있는지</li></ul></div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:16px">제품 종류별 안내예요. 특정 브랜드를 홍보하는 내용은 아니에요.</p>
+  </div>
+</section>
+
+<!-- 5. 후기 -->
+<section class="sec" id="reviews" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="head"><h2 id="rev-h"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>후기</h2><p>이용해 주신 분들의 이야기</p></div>
+    <!-- [수정] 후기는 가상의 예시예요. 실제 후기를 받으면 내용을 바꾸고 '예시' 표시(span.tag)를 지우세요. -->
+    <div class="rows">
+      <article class="card quote">
+        <div class="ico" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></div>
+        <p>먹고 있는 제품끼리 성분이 겹치는지 같이 짚어 주셔서 도움이 됐어요. 라벨 읽는 법까지 배워서 이제 혼자서도 비교해 봐요.</p>
+        <div class="who"><strong style="font-weight:400;color:var(--ghost)">김○○</strong><span>30대 직장인</span><span class="tag">예시</span></div>
+      </article>
+      <article class="card quote">
+        <div class="ico" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></div>
+        <p>성분표가 어려웠는데 어떤 숫자를 보면 되는지 알려 주셨어요. 광고 문구에 덜 흔들리게 됐어요.</p>
+        <div class="who"><strong style="font-weight:400;color:var(--ghost)">박○○</strong><span>40대 자영업</span><span class="tag">예시</span></div>
+      </article>
+      <article class="card quote">
+        <div class="ico" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></div>
+        <p>부모님께 드릴 제품을 고민했는데, 확인할 점을 차근차근 정리해 주셔서 마음이 놓였어요.</p>
+        <div class="who"><strong style="font-weight:400;color:var(--ghost)">이○○</strong><span>50대 주부</span><span class="tag">예시</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 가격 -->
+<section class="sec" id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="head"><h2 id="price-h"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>가격</h2><p>가격은 예시예요</p></div>
+    <!-- [수정] 가격 칸: 이름, 금액, 포함 내용을 바꾸세요. 강조하고 싶은 칸에는 class="card tier pick"을 쓰세요. -->
+    <div class="rows">
+      <article class="card tier">
+        <div class="top"><h3>제품 정보 안내</h3><div class="price">무료</div></div>
+        <ul class="chk"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>궁금한 제품 1개의 성분과 섭취 방법 정리</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>이메일로 전달</li></ul>
+      </article>
+      <article class="card tier pick">
+        <div class="top"><h3>맞춤 추천</h3><div class="price">19,000원<small>1회</small></div></div>
+        <span class="tag">가장 많이 찾는 구성</span>
+        <ul class="chk"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>간단한 설문을 바탕으로 비교할 제품 후보 3가지</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>제품을 고르는 기준 정리본</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>정리본을 받은 뒤 이메일 질문 2회</li></ul>
+      </article>
+      <article class="card tier">
+        <div class="top"><h3>라벨 읽기 상담</h3><div class="price">39,000원<small>30분</small></div></div>
+        <ul class="chk"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>지금 먹는 제품 라벨을 함께 보며 읽는 법 안내</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>겹치는 성분 점검</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>온라인으로 진행</li></ul>
+      </article>
+    </div>
+    <p class="note" style="margin-top:16px">의사나 약사의 진료와 상담을 대신하지 않아요.</p>
+  </div>
+</section>
+
+<!-- 7. 자주 묻는 질문 -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="head"><h2 id="faq-h"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>자주 묻는 질문</h2><p>눌러서 펼쳐 보세요</p></div>
+    <!-- [수정] 질문: details 하나가 질문 하나예요. summary에 질문, div.ans에 답을 쓰세요. -->
+    <div class="faqs">
+      <details class="card faq"><summary>건강기능식품은 일반 식품, 의약품과 뭐가 다른가요?<svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>건강기능식품은 식품의약품안전처가 기능성을 인정한 원료로 만든 식품이에요. 질병을 치료하는 의약품은 아니에요.</p></div></details>
+      <details class="card faq"><summary>제품 라벨에서 어디부터 보면 되나요?<svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>‘건강기능식품’ 표시, 기능성 내용, 1일 섭취량, 섭취 시 주의사항, 유통기한 순서로 보면 편해요.</p></div></details>
+      <details class="card faq"><summary>여러 제품을 같이 먹어도 되나요?<svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>같은 성분이 여러 제품에 들어 있으면 필요 이상으로 먹게 될 수 있어요. 먹기 전에 성분이 겹치는지 확인하고, 복용 중인 약이 있다면 의사나 약사와 먼저 상의해 주세요.</p></div></details>
+      <details class="card faq"><summary>추천은 어떻게 이루어지나요?<svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>식사 습관과 관심 분야를 듣고, 비교해 볼 제품 후보와 고르는 기준을 정리해 드려요. 개인의 건강 상태를 진단하거나 치료를 권하지는 않아요.</p></div></details>
+      <details class="card faq"><summary>답변은 얼마나 걸리나요?<svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>평일 기준 2~3일 안에 이메일로 답해 드려요.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 문의하기 -->
+<section class="sec" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="head"><h2 id="contact-h"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>문의하기</h2><p>이메일로 받아요</p></div>
+    <div class="card">
+      <p>궁금한 제품이나 추천받고 싶은 내용을 적어 주세요. 아래 버튼을 누르면 쓰고 있는 메일 앱이 열리고, 적은 내용이 그대로 들어가요. 보내기는 메일 앱에서 직접 눌러 주세요.</p>
+      <!-- [수정] 이메일을 바꾸려면 action의 mailto: 뒤와, 화면에 보이는 주소 두 곳(아래 meta, 소개 섹션)을 함께 바꾸세요. -->
+      <form class="form" action="mailto:hello@example.com" method="get" enctype="text/plain">
+        <div class="field"><label for="f-sub">문의 종류</label>
+          <div class="sel"><select class="input" id="f-sub" name="subject">
+            <option>건강기능식품 문의</option><option>제품 추천 문의</option><option>라벨 읽기 상담 문의</option>
+          </select><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></div></div>
+        <div class="field"><label for="f-body">궁금한 내용</label>
+          <textarea class="input" id="f-body" name="body" placeholder="예: 요즘 먹는 제품과 궁금한 점을 적어 주세요"></textarea></div>
+        <button class="ghost" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>메일 앱으로 보내기</button>
+      </form>
+      <div class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a class="link" href="mailto:hello@example.com">hello@example.com</a></span><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>평일 2~3일 안에 답장</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>© 루잉</p>
+  <p>건강기능식품은 질병의 예방 및 치료를 위한 의약품이 아닙니다.</p>
+  <!-- [수정] 아래 두 줄은 시안용 안내예요. 실제 내용으로 바꾼 뒤에 지우세요. -->
+  <p>이 페이지의 후기, 가격, 제품 이름과 설명은 예시로 쓴 가상의 내용이에요.</p>
+  <p>사진:
+    <a href="https://unsplash.com/photos/a-glass-bowl-filled-with-yellow-pills-on-a-white-surface-lrsUEoEaxWs" target="_blank" rel="noopener">Karyna Panchenko</a>,
+    <a href="https://unsplash.com/photos/white-medication-pill-on-green-and-black-bottle-yY145j0NdOQ" target="_blank" rel="noopener">Candace Mathers</a>,
+    <a href="https://unsplash.com/photos/a-pile-of-pills-and-tablets-sitting-on-top-of-each-other-2vaUkcFfWtE" target="_blank" rel="noopener">Shawn Powar</a>,
+    <a href="https://unsplash.com/photos/a-table-topped-with-bowls-of-fruit-and-cereal-ErG9KJUoSME" target="_blank" rel="noopener">Eiliv Aceron</a>,
+    <a href="https://unsplash.com/photos/doctor-consulting-with-patient-at-desk-GBcLdqOBbXE" target="_blank" rel="noopener">Vitaly Gariev</a>,
+    <a href="https://unsplash.com/photos/8yS04veb1TQ" target="_blank" rel="noopener">ThisisEngineering</a>
+    (Unsplash)</p>
+  <p>v.06</p>
+</footer>
+</div>
+</main>
+
+<!-- ======================= 안내 배너 ======================= -->
+
+
+<!-- ======================= 반응형 좌우 분할 (v.03) =======================
+  900px 이상: 왼쪽(알약 캐릭터 + 첫 화면 글)은 화면에 고정, 오른쪽 내용만 스크롤됩니다.
+  900px 미만: 위아래로 쌓입니다. (기준 너비를 바꾸려면 아래 두 곳의 900px을 함께 바꾸세요)
+-->
+
+
+</body>
+</html>
