@@ -8,7 +8,7 @@
 <title>루잉 건강기능식품 안내</title>
 <!--
   루잉 건강기능식품 안내 페이지
-  현재 버전: v.06
+  현재 버전: v.07
   v.00  Active Theory 스타일 기본 페이지 (글꼴 주아)
   v.01  3D 알약 캐릭터가 공중에 둥둥 떠다님 / 히어로 글자를 크게 / 시작할 때 모션그래픽 인트로
   v.02  인터페이스 아이콘화: 메뉴, 섹션 제목, 카드, 버튼, 안내 배너를 선 아이콘으로 바꿈
@@ -17,6 +17,7 @@
   v.04  사진을 images 폴더의 파일로 연결(인터넷 없이도 보임), 파비콘 추가, 공유 미리보기 정보 추가
   v.05  왼쪽 아래 '움직이는 배경' 안내창을 없앰
   v.06  소개 첫 사진을 여성 연구원 사진(실험실)으로 교체
+  v.07  오른쪽 아래에 상담 챗봇 위젯 추가(질문은 /api/chat 서버 함수로 전달)
 -->
 <!-- 글꼴: 귀여운 둥근 한글체 '주아(Jua)'. 인터넷에 연결되어 있으면 구글 폰트에서 불러오고, 연결이 없으면 아래 대체 글꼴로 보입니다. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -698,7 +699,7 @@ textarea.input{min-height:132px;resize:vertical}
     <a href="https://unsplash.com/photos/doctor-consulting-with-patient-at-desk-GBcLdqOBbXE" target="_blank" rel="noopener">Vitaly Gariev</a>,
     <a href="https://unsplash.com/photos/8yS04veb1TQ" target="_blank" rel="noopener">ThisisEngineering</a>
     (Unsplash)</p>
-  <p>v.06</p>
+  <p>v.07</p>
 </footer>
 </div>
 </main>
@@ -711,6 +712,83 @@ textarea.input{min-height:132px;resize:vertical}
   900px 미만: 위아래로 쌓입니다. (기준 너비를 바꾸려면 아래 두 곳의 900px을 함께 바꾸세요)
 -->
 
+
+<!-- ======================= 챗봇 위젯 (v.07) =======================
+  오른쪽 아래 💬 버튼을 누르면 대화창이 열립니다. 질문은 /api/chat (Vercel 서버 함수)으로 보내집니다.
+-->
+<style>
+  #chat-btn{position:fixed;z-index:50;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;border:0;background:#5b4bdb;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  #chat-box{position:fixed;z-index:50;right:20px;bottom:88px;width:min(340px,calc(100vw - 40px));height:440px;display:none;flex-direction:column;background:#fff;color:#222;border:1px solid #ddd;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2);font-family:sans-serif}
+  #chat-box.open{display:flex}
+  #chat-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .m{max-width:85%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+  .m.me{align-self:flex-end;background:#5b4bdb;color:#fff}
+  .m.bot{align-self:flex-start;background:#eee}
+  #chat-note{font-size:11px;color:#6b6b6b;padding:4px 10px}
+  #chat-form{display:flex;gap:6px;padding:8px;border-top:1px solid #ddd}
+  #chat-input{flex:1;padding:8px;border:1px solid #ccc;border-radius:8px}
+</style>
+
+<button type="button" id="chat-btn" aria-label="챗봇 열기">💬</button>
+<aside id="chat-box" aria-label="상담 챗봇">
+  <div id="chat-log"></div>
+  <div id="chat-note">AI가 답변하며 부정확할 수 있어요. 개인정보는 입력하지 마세요.</div>
+  <form id="chat-form">
+    <input type="text" id="chat-input" aria-label="질문 입력" placeholder="무엇이든 물어보세요" maxlength="300" autocomplete="off">
+    <button type="submit">보내기</button>
+  </form>
+</aside>
+
+<script>
+  const btn = document.getElementById("chat-btn");
+  const box = document.getElementById("chat-box");
+  const log = document.getElementById("chat-log");
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("chat-input");
+  const history = []; // 지금까지의 대화
+
+  function add(text, who) {
+    const el = document.createElement("div");
+    el.className = "m " + who;
+    el.textContent = text; // 텍스트로만 출력 (안전)
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  btn.onclick = () => {
+    box.classList.toggle("open");
+    if (!log.children.length) add("안녕하세요! 무엇을 도와드릴까요?", "bot");
+  };
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    add(text, "me");
+    history.push({ role: "user", content: text });
+    const waiting = add("…", "bot");
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history }),
+      });
+      const data = await r.json();
+      if (data.reply) {
+        waiting.textContent = data.reply;
+        history.push({ role: "assistant", content: data.reply });
+      } else {
+        waiting.textContent = data.error || "오류가 났어요.";
+        history.pop(); // 실패한 질문은 기록에서 제거
+      }
+    } catch {
+      waiting.textContent = "연결에 실패했어요. 잠시 후 다시 시도해 주세요.";
+      history.pop();
+    }
+  };
+</script>
 
 </body>
 </html>
